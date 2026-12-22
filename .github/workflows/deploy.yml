@@ -14,7 +14,7 @@ jobs:
         include:
           - {platform: linux/amd64, os: linux, arch: amd64, runs-on: ubuntu-22.04, tags: ""}
           - {platform: linux/arm64, os: linux, arch: arm64, runs-on: ubuntu-22.04-arm, tags: ""}
-          - {platform: darwin/arm64, os: darwin, arch: arm64, runs-on: macos-14, tags: ""}
+          - {platform: darwin/arm64, os: darwin, arch: arm64, runs-on: macos-15, tags: ""}
     runs-on: ${{ matrix.runs-on }}
     timeout-minutes: 45
     steps:
