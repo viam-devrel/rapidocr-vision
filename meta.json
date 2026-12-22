@@ -5,7 +5,7 @@
   "url": "https://github.com/viam-devrel/rapidocr-vision",
   "description": "Offline OCR vision service: RapidOCR (PP-OCR) on onnxruntime, CPU or GPU",
   "markdown_link": "README.md",
-  "entrypoint": "dist/main",
+  "entrypoint": "dist/main/main",
   "models": [
     {
       "model": "devrel:rapidocr-vision:ocr",

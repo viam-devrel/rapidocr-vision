@@ -33,7 +33,7 @@ The published module (0.1.0-rc3, CPU) on the same sim scene: 15/15 correct at `m
 ./setup.sh && ./build.sh
 ```
 
-This produces `dist/main` and `dist/archive.tar.gz`. `dist/main --selftest <image>` reads an image, prints the device and the text found as JSON, and exits non-zero if no text was found.
+This produces the folder `dist/main/` (executable `dist/main/main`) and `dist/archive.tar.gz`. `dist/main/main --selftest <image>` reads an image, prints the device and the text found as JSON, and exits non-zero if no text was found.
 
 ## Release
 

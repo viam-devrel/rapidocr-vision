@@ -23,10 +23,10 @@ jobs:
       - run: ./setup.sh
       - run: .venv/bin/pytest -q
       - run: ./build.sh
-      - name: Selftest (prints onefile start time)
+      - name: Selftest (prints start time)
         run: |
-          ls -l dist/main
-          time dist/main --selftest tests/fixtures/junk_envelope.png
+          du -sh dist/main
+          time dist/main/main --selftest tests/fixtures/junk_envelope.png
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: module-${{ matrix.os }}-${{ matrix.arch }}
