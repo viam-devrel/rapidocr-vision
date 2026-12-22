@@ -1,7 +1,7 @@
 {
   "$schema": "https://dl.viam.dev/module.schema.json",
   "module_id": "devrel:rapidocr-vision",
-  "visibility": "public_unlisted",
+  "visibility": "public",
   "url": "https://github.com/viam-devrel/rapidocr-vision",
   "description": "Offline OCR vision service: RapidOCR (PP-OCR) on onnxruntime, CPU or GPU",
   "markdown_link": "README.md",
