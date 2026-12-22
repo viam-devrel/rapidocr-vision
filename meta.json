@@ -1,0 +1,23 @@
+{
+  "$schema": "https://dl.viam.dev/module.schema.json",
+  "module_id": "devrel:rapidocr-vision",
+  "visibility": "public_unlisted",
+  "url": "https://github.com/viam-devrel/rapidocr-vision",
+  "description": "Offline OCR vision service: RapidOCR (PP-OCR) on onnxruntime, CPU or GPU",
+  "markdown_link": "README.md",
+  "entrypoint": "dist/main",
+  "models": [
+    {
+      "model": "devrel:rapidocr-vision:ocr",
+      "api": "rdk:service:vision",
+      "description": "Reads text in camera images; one detection per line or word",
+      "markdown_link": "devrel_rapidocr-vision_ocr.md"
+    }
+  ],
+  "build": {
+    "setup": "./setup.sh",
+    "build": "./build.sh",
+    "path": "dist/archive.tar.gz",
+    "arch": ["linux/amd64", "linux/arm64", "darwin/arm64"]
+  }
+}
