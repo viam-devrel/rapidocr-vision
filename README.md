@@ -1,6 +1,6 @@
 # rapidocr-vision
 
-Offline OCR as a Viam vision service. It reads text in camera images with [RapidOCR](https://github.com/RapidAI/RapidOCR) (PP-OCR models on onnxruntime), on CPU or on an NVIDIA GPU where CUDA is available. No cloud service or API key.
+Offline OCR as a Viam vision service. It reads text in camera images with [RapidOCR](https://github.com/RapidAI/RapidOCR) (PP-OCR models on onnxruntime), on CPU. NVIDIA GPU support (CUDA) is planned for 0.2.0. No cloud service or API key.
 
 Model: `devrel:rapidocr-vision:ocr` (API `rdk:service:vision`). Configuration, attributes and examples are in [devrel_rapidocr-vision_ocr.md](devrel_rapidocr-vision_ocr.md).
 
@@ -8,7 +8,7 @@ Model: `devrel:rapidocr-vision:ocr` (API `rdk:service:vision`). Configuration, a
 
 | Platform | Backend | Package size |
 |---|---|---|
-| linux/amd64 | CUDA if the host has CUDA 12 and cuDNN 9, otherwise CPU | about 390 MB (local Docker build) |
+| linux/amd64 | CPU | see release assets |
 | linux/arm64 | CPU | see release assets |
 | darwin/arm64 | CPU; CoreML opt-in | about 96 MB |
 
@@ -25,7 +25,7 @@ The module now uses `rapidocr` 3.10.1. On the same scene crops, on a Mac CPU:
 - On one whole-frame shot it read "FREI" (0.77) where 1.4.4 read "FREE!".
 - Read time was 70 to 180 ms per crop on CPU. CoreML took 377 to 475 ms (3.2 s on the first call).
 
-Results for the published module on the sim will be added after its sim run.
+The published module (0.1.0-rc3, CPU) on the same sim scene: 15/15 correct at `min_confidence` 0.8, every label from a real read, about 0.6 s per read on the sim host CPU. The module starts in about 12 s after its package downloads, with no network access needed.
 
 ## Build locally
 

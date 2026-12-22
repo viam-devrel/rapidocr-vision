@@ -23,9 +23,6 @@ jobs:
       - run: ./setup.sh
       - run: .venv/bin/pytest -q
       - run: ./build.sh
-      - name: Check CUDA provider libs are bundled
-        if: matrix.platform == 'linux/amd64'
-        run: .github/check-cuda-libs.sh
       - name: Selftest (prints onefile start time)
         run: |
           ls -l dist/main

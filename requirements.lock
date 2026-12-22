@@ -18,9 +18,7 @@ colorlog==6.12.0
 dnspython==2.9.2
     # via pymongo
 flatbuffers==26.12.11
-    # via
-    #   onnxruntime
-    #   onnxruntime-gpu
+    # via onnxruntime
 googleapis-common-protos==1.76.0
     # via viam-sdk
 grpclib==0.4.9
@@ -42,15 +40,12 @@ multidict==7.3.0
 numpy==2.5.5
     # via
     #   onnxruntime
-    #   onnxruntime-gpu
     #   opencv-python-headless
     #   rapidocr
     #   shapely
 omegaconf==2.4.0
     # via rapidocr
-onnxruntime==1.32.0 ; platform_machine != 'x86_64' or sys_platform != 'linux'
-    # via -r requirements.txt
-onnxruntime-gpu==1.26.0 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+onnxruntime==1.32.0
     # via -r requirements.txt
 opencv-python-headless==5.1.0.95
     # via
@@ -59,7 +54,6 @@ opencv-python-headless==5.1.0.95
 packaging==26.4
     # via
     #   onnxruntime
-    #   onnxruntime-gpu
     #   pyinstaller
     #   pyinstaller-hooks-contrib
     #   pytest
@@ -73,7 +67,6 @@ protobuf==6.33.5
     # via
     #   googleapis-common-protos
     #   onnxruntime
-    #   onnxruntime-gpu
     #   viam-sdk
 pyclipper==1.4.0
     # via rapidocr
