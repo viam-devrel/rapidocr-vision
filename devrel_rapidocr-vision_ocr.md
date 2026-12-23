@@ -52,6 +52,29 @@ dets = await ocr.get_detections_from_camera("cam")
 text = [d.class_name for d in dets]
 ```
 
+## Read a crop, not the whole frame
+
+Text has to be large in the image the service reads. In the simulated scene, a 1280×720 table camera returned nothing for the whole frame at `min_confidence` 0.8, because the envelope text was small in that frame. The same text read correctly from a crop of one envelope. Give the service an image where the text fills a good part of the frame:
+
+- Point a camera close to the text, such as a wrist camera above the object.
+- Crop with a `transform` camera and use it as the service's camera. Values between 0 and 1 are fractions of the image. Values above 1 are pixels:
+
+  ```json
+  {
+    "name": "cam-crop",
+    "api": "rdk:component:camera",
+    "model": "transform",
+    "attributes": {
+      "source": "cam",
+      "pipeline": [
+        { "type": "crop", "attributes": { "x_min_px": 0.25, "y_min_px": 0.4, "x_max_px": 0.6, "y_max_px": 0.8 } }
+      ]
+    }
+  }
+  ```
+
+- Crop in your own code, for example to a box from an object detector, and send the crop with `GetDetections`.
+
 ## DoCommand
 
 `{"status": true}` returns:
